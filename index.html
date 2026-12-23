@@ -4,7 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Formulário de primeiro contato para vagas de estágio e trainee na Tract Contabilidade." />
+    <meta name="description" content="A Tract Contabilidade está selecionando estagiários e trainees. Preencha o formulário de primeiro contato — leva só alguns minutos." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tractba.github.io/vagas-chamada-01-2027/" />
+    <meta property="og:title" content="Trabalhe na Tract Contabilidade — Estágio e Trainee" />
+    <meta property="og:description" content="A Tract Contabilidade está selecionando estagiários e trainees. Preencha o formulário de primeiro contato — leva só alguns minutos." />
+    <meta property="og:image" content="https://tractba.github.io/vagas-chamada-01-2027/og-vagas.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Trabalhe na Tract Contabilidade — Estágio e Trainee" />
+    <meta name="twitter:description" content="A Tract Contabilidade está selecionando estagiários e trainees. Preencha o formulário de primeiro contato — leva só alguns minutos." />
+    <meta name="twitter:image" content="https://tractba.github.io/vagas-chamada-01-2027/og-vagas.jpg" />
     <link rel="icon" href="data:," />
     <title>Trabalhe na Tract Contabilidade — Estágio e Trainee</title>
     <style>
@@ -279,15 +290,6 @@
       .submit-btn:focus-visible{ outline:3px solid rgba(60,114,184,.55); outline-offset:2px; }
       .submit-btn:disabled{ opacity:.65; cursor:wait; }
       .submit-btn:disabled:hover{ background:var(--blue); }
-      .send-error{
-        display:none;
-        color:var(--error);
-        font-size:.9rem;
-        font-weight:500;
-        text-align:center;
-        margin:12px 8px 0;
-      }
-      .send-error.show{ display:block; }
       .form-note{
         text-align:center;
         font-size:.85rem;
@@ -374,7 +376,14 @@
       <h1>Trabalhe na Tract Contabilidade</h1>
       <p class="intro">Estamos selecionando <strong>estagiários e trainees</strong>. Preencha o formulário de primeiro contato abaixo — leva só alguns minutos.</p>
 
-      <form id="vagasForm" novalidate>
+      <form id="vagasForm" action="https://formsubmit.co/tractcontabilidade.ba@gmail.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Nova candidatura — Tract Contabilidade" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="text" name="_honey" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input type="hidden" name="_next" value="https://tractba.github.io/vagas-chamada-01-2027/?sucesso=1" />
+        <input type="hidden" name="Situação" id="situacaoHidden" value="" />
+        <input type="hidden" name="Trabalhando/estagiando atualmente" id="trabalhaHidden" value="" />
 
         <!-- 1 -->
         <section class="field" data-field>
@@ -382,7 +391,7 @@
             <span class="num">1.</span>
             <label class="q" for="nome">Nome completo <span class="req" aria-hidden="true">*</span></label>
           </div>
-          <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Seu nome completo" required />
+          <input type="text" id="nome" name="Nome completo" autocomplete="name" placeholder="Seu nome completo" required />
           <p class="error-msg">Informe seu nome completo.</p>
         </section>
 
@@ -392,7 +401,7 @@
             <span class="num">2.</span>
             <label class="q" for="whatsapp">WhatsApp (com DDD) <span class="req" aria-hidden="true">*</span></label>
           </div>
-          <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(71) 90000-0000" required />
+          <input type="tel" id="whatsapp" name="WhatsApp" autocomplete="tel" inputmode="tel" placeholder="(71) 90000-0000" required />
           <p class="error-msg">Informe um WhatsApp válido com DDD.</p>
         </section>
 
@@ -402,7 +411,7 @@
             <span class="num">3.</span>
             <label class="q" for="email">E-mail <span class="req" aria-hidden="true">*</span></label>
           </div>
-          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" required />
+          <input type="email" id="email" name="E-mail" autocomplete="email" inputmode="email" placeholder="voce@email.com" required />
           <p class="error-msg">Informe um e-mail válido.</p>
         </section>
 
@@ -413,8 +422,8 @@
             <span class="q" id="q-vaga">Vaga de interesse <span class="req" aria-hidden="true">*</span></span>
           </div>
           <div class="options" role="radiogroup" aria-labelledby="q-vaga" data-radio-group="vaga">
-            <label class="opt"><input type="radio" name="vaga" value="Estágio" required /> Estágio</label>
-            <label class="opt"><input type="radio" name="vaga" value="Trainee" /> Trainee</label>
+            <label class="opt"><input type="radio" name="Vaga de interesse" value="Estágio" required /> Estágio</label>
+            <label class="opt"><input type="radio" name="Vaga de interesse" value="Trainee" /> Trainee</label>
           </div>
           <p class="error-msg">Escolha a vaga de interesse.</p>
         </section>
@@ -425,7 +434,7 @@
             <span class="num">5.</span>
             <label class="q" for="curso">Curso <span class="req" aria-hidden="true">*</span></label>
           </div>
-          <input type="text" id="curso" name="curso" placeholder="Ex.: Ciências Contábeis" required />
+          <input type="text" id="curso" name="Curso" placeholder="Ex.: Ciências Contábeis" required />
           <p class="error-msg">Informe o seu curso.</p>
         </section>
 
@@ -435,7 +444,7 @@
             <span class="num">6.</span>
             <label class="q" for="instituicao">Instituição de ensino <span class="req" aria-hidden="true">*</span></label>
           </div>
-          <input type="text" id="instituicao" name="instituicao" autocomplete="organization" placeholder="Nome da faculdade ou instituição" required />
+          <input type="text" id="instituicao" name="Instituição de ensino" autocomplete="organization" placeholder="Nome da faculdade ou instituição" required />
           <p class="error-msg">Informe a instituição de ensino.</p>
         </section>
 
@@ -447,13 +456,13 @@
           </div>
           <div class="options col" role="radiogroup" aria-labelledby="q-situacao" data-radio-group="situacao">
             <label class="opt">
-              <input type="radio" name="situacao" value="Ainda está cursando" id="sitCursando" required />
+              <input type="radio" name="situacao-ui" value="Ainda está cursando" id="sitCursando" required />
               <span>Ainda está cursando</span>
               <span class="inline-label">— Semestre:</span>
-              <input type="text" class="inline-field" id="semestre" name="semestre" placeholder="Ex.: 5º" disabled />
+              <input type="text" class="inline-field" id="semestre" placeholder="Ex.: 5º" disabled />
             </label>
             <label class="opt">
-              <input type="radio" name="situacao" value="Concluído" id="sitConcluido" />
+              <input type="radio" name="situacao-ui" value="Concluído" id="sitConcluido" />
               <span>Concluído</span>
             </label>
           </div>
@@ -467,9 +476,9 @@
             <span class="q" id="q-disp">Disponibilidade <span class="req" aria-hidden="true">*</span></span>
           </div>
           <div class="options" role="radiogroup" aria-labelledby="q-disp" data-radio-group="disponibilidade">
-            <label class="opt"><input type="radio" name="disponibilidade" value="Manhã" required /> Manhã</label>
-            <label class="opt"><input type="radio" name="disponibilidade" value="Tarde" /> Tarde</label>
-            <label class="opt"><input type="radio" name="disponibilidade" value="Integral" /> Integral</label>
+            <label class="opt"><input type="radio" name="Disponibilidade" value="Manhã" required /> Manhã</label>
+            <label class="opt"><input type="radio" name="Disponibilidade" value="Tarde" /> Tarde</label>
+            <label class="opt"><input type="radio" name="Disponibilidade" value="Integral" /> Integral</label>
           </div>
           <p class="error-msg">Escolha sua disponibilidade.</p>
         </section>
@@ -480,7 +489,7 @@
             <span class="num">9.</span>
             <label class="q" for="inicio">A partir de quando pode começar? <span class="req" aria-hidden="true">*</span></label>
           </div>
-          <input type="text" id="inicio" name="inicio" placeholder="Ex.: imediatamente, a partir de janeiro…" required />
+          <input type="text" id="inicio" name="Pode começar a partir de" placeholder="Ex.: imediatamente, a partir de janeiro…" required />
           <p class="error-msg">Informe a partir de quando pode começar.</p>
         </section>
 
@@ -492,14 +501,14 @@
           </div>
           <div class="options col" role="radiogroup" aria-labelledby="q-trabalha" data-radio-group="trabalha">
             <label class="opt">
-              <input type="radio" name="trabalha" value="Não" id="trabNao" required />
+              <input type="radio" name="trabalha-ui" value="Não" id="trabNao" required />
               <span>Não</span>
             </label>
             <label class="opt">
-              <input type="radio" name="trabalha" value="Sim" id="trabSim" />
+              <input type="radio" name="trabalha-ui" value="Sim" id="trabSim" />
               <span>Sim</span>
               <span class="inline-label">— Local:</span>
-              <input type="text" class="inline-field" id="localTrabalho" name="localTrabalho" placeholder="Onde e em quê" disabled />
+              <input type="text" class="inline-field" id="localTrabalho" placeholder="Onde e em quê" disabled />
             </label>
           </div>
           <p class="error-msg">Responda se está trabalhando ou estagiando e, em caso positivo, o local.</p>
@@ -511,7 +520,7 @@
             <span class="num">11.</span>
             <label class="q" for="bairro">Em que bairro e cidade você reside? <span class="req" aria-hidden="true">*</span></label>
           </div>
-          <input type="text" id="bairro" name="bairro" placeholder="Pituba, Salvador" required />
+          <input type="text" id="bairro" name="Bairro e cidade" placeholder="Pituba, Salvador" required />
           <p class="hint">Só o bairro e a cidade — não precisa do endereço.</p>
           <p class="error-msg">Informe o bairro e a cidade onde mora.</p>
         </section>
@@ -523,9 +532,9 @@
             <span class="q" id="q-excel">Seu nível de Excel <span class="req" aria-hidden="true">*</span></span>
           </div>
           <div class="options" role="radiogroup" aria-labelledby="q-excel" data-radio-group="excel">
-            <label class="opt"><input type="radio" name="excel" value="Básico" required /> Básico</label>
-            <label class="opt"><input type="radio" name="excel" value="Intermediário" /> Intermediário</label>
-            <label class="opt"><input type="radio" name="excel" value="Avançado" /> Avançado</label>
+            <label class="opt"><input type="radio" name="Nível de Excel" value="Básico" required /> Básico</label>
+            <label class="opt"><input type="radio" name="Nível de Excel" value="Intermediário" /> Intermediário</label>
+            <label class="opt"><input type="radio" name="Nível de Excel" value="Avançado" /> Avançado</label>
           </div>
           <p class="error-msg">Escolha seu nível de Excel.</p>
         </section>
@@ -536,20 +545,19 @@
             <span class="num">13.</span>
             <label class="q" for="sistema">Já usou algum sistema contábil? Qual?</label>
           </div>
-          <input type="text" id="sistema" name="sistema" placeholder="Ex.: Onvio" />
+          <input type="text" id="sistema" name="Sistema contábil" placeholder="Ex.: Onvio" />
         </section>
 
         <!-- Consentimento -->
         <div class="consent" id="consentBox">
           <label for="autorizo">
-            <input type="checkbox" id="autorizo" name="autorizo" required />
+            <input type="checkbox" id="autorizo" required />
             <span>Autorizo a Tract Contabilidade a entrar em contato comigo sobre esta vaga <span class="req" aria-hidden="true">*</span></span>
           </label>
           <p class="error-msg">É preciso marcar esta autorização para enviar.</p>
         </div>
 
         <button type="submit" class="submit-btn" id="submitBtn">Enviar</button>
-        <p class="send-error" id="sendError" role="alert">Não foi possível enviar agora. Verifique sua conexão e tente novamente.</p>
         <p class="form-note">Suas respostas são usadas apenas para este processo seletivo.</p>
       </form>
 
@@ -576,10 +584,13 @@
       (function(){
         var form = document.getElementById('vagasForm');
         var successBox = document.getElementById('successBox');
-        var successMsg = document.getElementById('successMsg');
         var againBtn = document.getElementById('againBtn');
-        var submitBtn = document.getElementById('submitBtn');
-        var sendError = document.getElementById('sendError');
+
+        /* Retorno do FormSubmit (?sucesso=1): mostra a tela de confirmação */
+        if(new URLSearchParams(window.location.search).get('sucesso') === '1'){
+          form.style.display = 'none';
+          successBox.classList.add('show');
+        }
 
         /* ---- Campos condicionais ---- */
         var sitCursando = document.getElementById('sitCursando');
@@ -601,8 +612,8 @@
           if(on){ localTrabalho.focus({preventScroll:true}); }
           else { localTrabalho.value=''; localTrabalho.classList.remove('invalid'); }
         }
-        document.querySelectorAll('input[name="situacao"]').forEach(function(r){ r.addEventListener('change', syncSituacao); });
-        document.querySelectorAll('input[name="trabalha"]').forEach(function(r){ r.addEventListener('change', syncTrabalha); });
+        form.querySelectorAll('[data-radio-group="situacao"] input[type="radio"]').forEach(function(r){ r.addEventListener('change', syncSituacao); });
+        form.querySelectorAll('[data-radio-group="trabalha"] input[type="radio"]').forEach(function(r){ r.addEventListener('change', syncTrabalha); });
 
         /* Tocar no campo inline seleciona a opção correspondente */
         semestre.addEventListener('focus', function(){ if(!sitCursando.checked){ sitCursando.checked = true; syncSituacao(); } });
@@ -636,7 +647,7 @@
           return setError(el, !ok);
         }
         function checkRadio(name, groupEl){
-          var checked = form.querySelector('input[name="' + name + '"]:checked');
+          var checked = groupEl ? groupEl.querySelector('input[type="radio"]:checked') : null;
           var ok = !!checked;
           if(groupEl){ groupEl.classList.toggle('invalid', !ok); }
           var f = groupEl ? fieldOf(groupEl) : null;
@@ -645,7 +656,6 @@
         }
 
         form.addEventListener('submit', function(ev){
-          ev.preventDefault();
           var firstBad = null;
           function track(ok, el){ if(!ok && !firstBad){ firstBad = el; } return ok; }
 
@@ -692,67 +702,22 @@
           track(consentOk, autorizo);
 
           if(firstBad){
+            ev.preventDefault();
             firstBad.scrollIntoView({behavior:'smooth', block:'center'});
             return;
           }
 
-          function radioValue(name){
-            var r = form.querySelector('input[name="' + name + '"]:checked');
-            return r ? r.value : '';
-          }
-
-          var situacaoValue = sitCursando.checked
+          /* Validação OK: preenche os campos ocultos com os valores compostos
+             e retira os nomes dos grupos visuais, para não postarem valores
+             brutos duplicados. O POST segue normalmente (sem fetch). */
+          document.getElementById('situacaoHidden').value = sitCursando.checked
             ? 'Ainda está cursando — Semestre: ' + semestre.value.trim()
             : 'Concluído';
-          var trabalhaValue = trabSim.checked
+          document.getElementById('trabalhaHidden').value = trabSim.checked
             ? 'Sim — Local: ' + localTrabalho.value.trim()
             : 'Não';
-
-          var payload = {
-            '_subject': 'Nova candidatura — Tract Contabilidade',
-            '_template': 'table',
-            '_honey': '',
-            'Nome completo': document.getElementById('nome').value.trim(),
-            'WhatsApp': whatsapp.value.trim(),
-            'E-mail': email.value.trim(),
-            'Vaga de interesse': radioValue('vaga'),
-            'Curso': document.getElementById('curso').value.trim(),
-            'Instituição de ensino': document.getElementById('instituicao').value.trim(),
-            'Situação': situacaoValue,
-            'Disponibilidade': radioValue('disponibilidade'),
-            'Pode começar a partir de': document.getElementById('inicio').value.trim(),
-            'Trabalhando/estagiando atualmente': trabalhaValue,
-            'Bairro e cidade': document.getElementById('bairro').value.trim(),
-            'Nível de Excel': radioValue('excel'),
-            'Sistema contábil': document.getElementById('sistema').value.trim()
-          };
-
-          sendError.classList.remove('show');
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Enviando…';
-
-          fetch('https://formsubmit.co/ajax/tractcontabilidade.ba@gmail.com', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify(payload)
-          }).then(function(res){
-            if(!res.ok){ throw new Error('HTTP ' + res.status); }
-            return res.json().catch(function(){ return {}; });
-          }).then(function(){
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Enviar';
-            successMsg.textContent = 'Obrigado pelo seu interesse. Aguarde, entraremos em contato.';
-            form.style.display = 'none';
-            successBox.classList.add('show');
-            successBox.scrollIntoView({behavior:'smooth', block:'center'});
-          }).catch(function(){
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Enviar';
-            sendError.classList.add('show');
-            sendError.scrollIntoView({behavior:'smooth', block:'center'});
+          form.querySelectorAll('input[name="situacao-ui"], input[name="trabalha-ui"]').forEach(function(r){
+            r.removeAttribute('name');
           });
         });
 
@@ -769,18 +734,7 @@
         });
 
         againBtn.addEventListener('click', function(){
-          form.reset();
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Enviar';
-          sendError.classList.remove('show');
-          semestre.disabled = true;
-          localTrabalho.disabled = true;
-          form.querySelectorAll('.has-error').forEach(function(el){ el.classList.remove('has-error'); });
-          form.querySelectorAll('.invalid').forEach(function(el){ el.classList.remove('invalid'); });
-          document.getElementById('consentBox').classList.remove('has-error');
-          successBox.classList.remove('show');
-          form.style.display = '';
-          window.scrollTo({top:0, behavior:'smooth'});
+          window.location.href = window.location.pathname;
         });
       })();
     </script>
