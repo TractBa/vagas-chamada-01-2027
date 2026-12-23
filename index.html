@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Formulário de primeiro contato para vagas de estágio e trainee na Tract Contabilidade." />
+    <link rel="icon" href="data:," />
+    <title>Trabalhe na Tract Contabilidade — Estágio e Trainee</title>
+    <style>
+      :root{
+        --bg:#202632;
+        --blue:#3c72b8;
+        --blue-hover:#4a83c9;
+        --blue-soft:rgba(60,114,184,.20);
+        --silver:#d1d2d4;
+        --ink:#c9ced6;
+        --ink-strong:#e8eaed;
+        --ink-soft:#9aa3b1;
+        --line:rgba(60,114,184,.65);
+        --error:#f28b82;
+        --card:#262e3d;
+        --card-border:#354052;
+        --opt-bg:#2b3342;
+        --opt-border:#3d475c;
+        --bottom-padding:0px;
+      }
+      *{ box-sizing:border-box; }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size:16px;
+        line-height:1.5;
+        padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]){ min-height:2rem; }
+
+      .wrap{
+        max-width:660px;
+        margin:0 auto;
+        padding:28px 20px 56px;
+      }
+
+      /* ---------- Header / marca ---------- */
+      .brand{
+        text-align:center;
+        padding:8px 0 4px;
+      }
+      .brand img{
+        width:min(320px, 84vw);
+        height:auto;
+        display:block;
+        margin:0 auto;
+      }
+      .brand-rule{
+        width:56px; height:3px;
+        background:var(--blue);
+        border-radius:2px;
+        margin:18px auto 0;
+      }
+      h1{
+        font-family:Georgia, "Times New Roman", Times, serif;
+        font-weight:600;
+        color:var(--silver);
+        font-size:clamp(1.55rem, 5.4vw, 2.05rem);
+        line-height:1.2;
+        text-align:center;
+        margin:22px 0 10px;
+        letter-spacing:.01em;
+      }
+      .intro{
+        text-align:center;
+        color:var(--ink-soft);
+        font-size:1rem;
+        margin:0 auto 6px;
+        max-width:46ch;
+      }
+      .intro strong{ color:var(--silver); font-weight:600; }
+
+      /* ---------- Formulário ---------- */
+      form{ margin-top:26px; }
+      .field{
+        background:var(--card);
+        border:1px solid var(--card-border);
+        border-radius:14px;
+        padding:18px 18px 20px;
+        margin-bottom:14px;
+      }
+      .field-head{
+        display:flex;
+        align-items:baseline;
+        gap:10px;
+        margin-bottom:12px;
+      }
+      .num{
+        font-family:Georgia, "Times New Roman", serif;
+        font-size:.95rem;
+        font-weight:700;
+        color:var(--blue-hover);
+        min-width:1.35em;
+      }
+      label.q, .q{
+        font-weight:600;
+        color:var(--ink-strong);
+        font-size:1rem;
+        line-height:1.35;
+        display:block;
+      }
+      .req{ color:var(--blue-hover); font-weight:700; }
+      .hint{
+        font-size:.85rem;
+        color:var(--ink-soft);
+        margin-top:2px;
+      }
+
+      /* Campos abertos: só a linha, em azul Tract */
+      input[type="text"], input[type="tel"], input[type="email"]{
+        width:100%;
+        border:0;
+        border-bottom:1.5px solid var(--line);
+        border-radius:0;
+        background:transparent;
+        padding:9px 2px 8px;
+        font:inherit;
+        font-size:1rem;
+        color:#f2f3f5;
+        outline:none;
+        transition:border-color .15s ease, box-shadow .15s ease;
+      }
+      input[type="text"]:focus, input[type="tel"]:focus, input[type="email"]:focus{
+        border-bottom:2.5px solid var(--blue);
+        box-shadow:0 1px 0 0 var(--blue);
+      }
+      input::placeholder{ color:#828c9b; }
+      input.invalid{ border-bottom-color:var(--error); }
+      input:disabled{ opacity:.38; border-bottom-style:dotted; }
+
+      /* Opções (radio) */
+      .options{ display:flex; flex-wrap:wrap; gap:10px; }
+      .options.col{ flex-direction:column; align-items:stretch; }
+      .opt{
+        display:flex;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:10px;
+        min-width:0;
+        max-width:100%;
+        min-height:48px;
+        padding:10px 14px;
+        border:1.5px solid var(--opt-border);
+        border-radius:10px;
+        background:var(--opt-bg);
+        cursor:pointer;
+        font-size:1rem;
+        color:var(--silver);
+        flex:1 1 auto;
+        transition:border-color .15s ease, background .15s ease;
+      }
+      .opt:hover{ border-color:var(--blue); }
+      .opt:has(input:checked){
+        border-color:var(--blue);
+        background:var(--blue-soft);
+        color:#fff;
+        font-weight:600;
+      }
+      .opt input[type="radio"]{
+        appearance:none;
+        -webkit-appearance:none;
+        width:20px; height:20px;
+        margin:0;
+        flex:0 0 auto;
+        cursor:pointer;
+        border:2px solid var(--silver);
+        border-radius:50%;
+        background:var(--silver);
+        display:inline-grid;
+        place-content:center;
+      }
+      .opt input[type="radio"]::before{
+        content:"";
+        width:10px; height:10px;
+        border-radius:50%;
+        background:var(--blue);
+        transform:scale(0);
+        transition:transform .12s ease;
+      }
+      .opt input[type="radio"]:checked::before{ transform:scale(1); }
+      .opt .inline-label{
+        color:var(--ink-soft);
+        font-weight:500;
+        white-space:nowrap;
+      }
+      .opt input.inline-field{
+        flex:1 1 90px;
+        min-width:0;
+        width:auto;
+        padding:4px 2px 3px;
+        font-size:.98rem;
+      }
+      @media (max-width:480px){
+        .opt input.inline-field{ flex:1 1 120px; }
+        .opt .inline-label{ margin-left:30px; }
+      }
+      .options.invalid .opt{ border-color:rgba(242,139,130,.55); }
+
+      .error-msg{
+        display:none;
+        color:var(--error);
+        font-size:.86rem;
+        font-weight:500;
+        margin-top:10px;
+      }
+      .field.has-error .error-msg{ display:block; }
+      .field.has-error{ border-color:rgba(242,139,130,.5); }
+
+      /* Consentimento */
+      .consent{
+        background:transparent;
+        border:0;
+        padding:6px 2px 0;
+        margin-bottom:18px;
+      }
+      .consent label{
+        display:flex;
+        align-items:flex-start;
+        gap:12px;
+        min-height:48px;
+        padding:10px 6px;
+        cursor:pointer;
+        font-size:.96rem;
+        color:var(--silver);
+        line-height:1.45;
+      }
+      .consent input[type="checkbox"]{
+        appearance:none;
+        -webkit-appearance:none;
+        width:22px; height:22px;
+        margin:1px 0 0;
+        flex:0 0 auto;
+        cursor:pointer;
+        border:2px solid var(--silver);
+        border-radius:5px;
+        background:var(--silver);
+        display:inline-grid;
+        place-content:center;
+      }
+      .consent input[type="checkbox"]::before{
+        content:"";
+        width:13px; height:13px;
+        background:var(--blue);
+        clip-path:polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        transform:scale(0);
+        transition:transform .12s ease;
+      }
+      .consent input[type="checkbox"]:checked::before{ transform:scale(1); }
+      .consent .error-msg{ margin-top:2px; padding-left:40px; }
+      .consent.has-error .error-msg{ display:block; }
+
+      /* Enviar */
+      .submit-btn{
+        width:100%;
+        min-height:56px;
+        border:0;
+        border-radius:12px;
+        background:var(--blue);
+        color:#fff;
+        font:inherit;
+        font-size:1.08rem;
+        font-weight:700;
+        letter-spacing:.02em;
+        cursor:pointer;
+        transition:background .15s ease, transform .05s ease;
+      }
+      .submit-btn:hover{ background:var(--blue-hover); }
+      .submit-btn:active{ transform:scale(.99); }
+      .submit-btn:focus-visible{ outline:3px solid rgba(60,114,184,.55); outline-offset:2px; }
+      .submit-btn:disabled{ opacity:.65; cursor:wait; }
+      .submit-btn:disabled:hover{ background:var(--blue); }
+      .send-error{
+        display:none;
+        color:var(--error);
+        font-size:.9rem;
+        font-weight:500;
+        text-align:center;
+        margin:12px 8px 0;
+      }
+      .send-error.show{ display:block; }
+      .form-note{
+        text-align:center;
+        font-size:.85rem;
+        color:var(--ink-soft);
+        margin:14px 8px 0;
+      }
+
+      /* ---------- Sucesso ---------- */
+      .success{
+        display:none;
+        background:var(--card);
+        border:1px solid var(--card-border);
+        border-radius:16px;
+        text-align:center;
+        padding:44px 26px 40px;
+        margin-top:26px;
+      }
+      .success.show{ display:block; }
+      .success .check{
+        width:72px; height:72px;
+        margin:0 auto 20px;
+        border-radius:50%;
+        background:var(--blue-soft);
+        display:flex; align-items:center; justify-content:center;
+      }
+      .success h2{
+        font-family:Georgia, "Times New Roman", serif;
+        color:var(--silver);
+        font-size:1.5rem;
+        margin:0 0 10px;
+      }
+      .success p{
+        color:var(--ink-soft);
+        margin:0 auto;
+        max-width:40ch;
+        font-size:1rem;
+      }
+      .success .again{
+        margin-top:26px;
+        background:none;
+        border:0;
+        color:var(--blue-hover);
+        font:inherit;
+        font-weight:600;
+        text-decoration:underline;
+        text-underline-offset:3px;
+        cursor:pointer;
+        min-height:44px;
+        padding:8px 16px;
+      }
+
+      footer{
+        text-align:center;
+        margin-top:34px;
+        color:#6e7787;
+        font-size:.82rem;
+        letter-spacing:.04em;
+      }
+      footer .f-brand{
+        font-family:Georgia, "Times New Roman", serif;
+        letter-spacing:.14em;
+        color:#8a93a1;
+        font-size:.9rem;
+      }
+      footer .f-brand b{ color:var(--blue); font-weight:600; }
+
+      @media (max-width:420px){
+        .wrap{ padding:20px 14px 48px; }
+        .field{ padding:16px 14px 18px; }
+        .opt{ flex:1 1 100%; }
+        .options:not(.col) .opt{ flex:1 1 calc(50% - 10px); }
+        .options:not(.col) .opt:only-child{ flex:1 1 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <header class="brand">
+        <img src="data:image/jpeg;base64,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" alt="Tract Contabilidade" width="428" height="208" />
+        <div class="brand-rule" aria-hidden="true"></div>
+      </header>
+
+      <h1>Trabalhe na Tract Contabilidade</h1>
+      <p class="intro">Estamos selecionando <strong>estagiários e trainees</strong>. Preencha o formulário de primeiro contato abaixo — leva só alguns minutos.</p>
+
+      <form id="vagasForm" novalidate>
+
+        <!-- 1 -->
+        <section class="field" data-field>
+          <div class="field-head">
+            <span class="num">1.</span>
+            <label class="q" for="nome">Nome completo <span class="req" aria-hidden="true">*</span></label>
+          </div>
+          <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Seu nome completo" required />
+          <p class="error-msg">Informe seu nome completo.</p>
+        </section>
+
+        <!-- 2 -->
+        <section class="field" data-field>
+          <div class="field-head">
+            <span class="num">2.</span>
+            <label class="q" for="whatsapp">WhatsApp (com DDD) <span class="req" aria-hidden="true">*</span></label>
+          </div>
+          <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(71) 90000-0000" required />
+          <p class="error-msg">Informe um WhatsApp válido com DDD.</p>
+        </section>
+
+        <!-- 3 -->
+        <section class="field" data-field>
+          <div class="field-head">
+            <span class="num">3.</span>
+            <label class="q" for="email">E-mail <span class="req" aria-hidden="true">*</span></label>
+          </div>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" required />
+          <p class="error-msg">Informe um e-mail válido.</p>
+        </section>
+
+        <!-- 4 -->
+        <section class="field" data-field>
+          <div class="field-head">
+            <span class="num">4.</span>
+            <span class="q" id="q-vaga">Vaga de interesse <span class="req" aria-hidden="true">*</span></span>
+          </div>
+          <div class="options" role="radiogroup" aria-labelledby="q-vaga" data-radio-group="vaga">
+            <label class="opt"><input type="radio" name="vaga" value="Estágio" required /> Estágio</label>
+            <label class="opt"><input type="radio" name="vaga" value="Trainee" /> Trainee</label>
+          </div>
+          <p class="error-msg">Escolha a vaga de interesse.</p>
+        </section>
+
+        <!-- 5 -->
+        <section class="field" data-field>
+          <div class="field-head">
+            <span class="num">5.</span>
+            <label class="q" for="curso">Curso <span class="req" aria-hidden="true">*</span></label>
+          </div>
+          <input type="text" id="curso" name="curso" placeholder="Ex.: Ciências Contábeis" required />
+          <p class="error-msg">Informe o seu curso.</p>
+        </section>
+
+        <!-- 6 -->
+        <section class="field" data-field>
+          <div class="field-head">
+            <span class="num">6.</span>
+            <label class="q" for="instituicao">Instituição de ensino <span class="req" aria-hidden="true">*</span></label>
+          </div>
+          <input type="text" id="instituicao" name="instituicao" autocomplete="organization" placeholder="Nome da faculdade ou instituição" required />
+          <p class="error-msg">Informe a instituição de ensino.</p>
+        </section>
+
+        <!-- 7 -->
+        <section class="field" data-field>
+          <div class="field-head">
+            <span class="num">7.</span>
+            <span class="q" id="q-situacao">Situação <span class="req" aria-hidden="true">*</span></span>
+          </div>
+          <div class="options col" role="radiogroup" aria-labelledby="q-situacao" data-radio-group="situacao">
+            <label class="opt">
+              <input type="radio" name="situacao" value="Ainda está cursando" id="sitCursando" required />
+              <span>Ainda está cursando</span>
+              <span class="inline-label">— Semestre:</span>
+              <input type="text" class="inline-field" id="semestre" name="semestre" placeholder="Ex.: 5º" disabled />
+            </label>
+            <label class="opt">
+              <input type="radio" name="situacao" value="Concluído" id="sitConcluido" />
+              <span>Concluído</span>
+            </label>
+          </div>
+          <p class="error-msg">Informe sua situação e, se estiver cursando, o semestre.</p>
+        </section>
+
+        <!-- 8 -->
+        <section class="field" data-field>
+          <div class="field-head">
+            <span class="num">8.</span>
+            <span class="q" id="q-disp">Disponibilidade <span class="req" aria-hidden="true">*</span></span>
+          </div>
+          <div class="options" role="radiogroup" aria-labelledby="q-disp" data-radio-group="disponibilidade">
+            <label class="opt"><input type="radio" name="disponibilidade" value="Manhã" required /> Manhã</label>
+            <label class="opt"><input type="radio" name="disponibilidade" value="Tarde" /> Tarde</label>
+            <label class="opt"><input type="radio" name="disponibilidade" value="Integral" /> Integral</label>
+          </div>
+          <p class="error-msg">Escolha sua disponibilidade.</p>
+        </section>
+
+        <!-- 9 -->
+        <section class="field" data-field>
+          <div class="field-head">
+            <span class="num">9.</span>
+            <label class="q" for="inicio">A partir de quando pode começar? <span class="req" aria-hidden="true">*</span></label>
+          </div>
+          <input type="text" id="inicio" name="inicio" placeholder="Ex.: imediatamente, a partir de janeiro…" required />
+          <p class="error-msg">Informe a partir de quando pode começar.</p>
+        </section>
+
+        <!-- 10 -->
+        <section class="field" data-field>
+          <div class="field-head">
+            <span class="num">10.</span>
+            <span class="q" id="q-trabalha">Atualmente está trabalhando ou estagiando? <span class="req" aria-hidden="true">*</span></span>
+          </div>
+          <div class="options col" role="radiogroup" aria-labelledby="q-trabalha" data-radio-group="trabalha">
+            <label class="opt">
+              <input type="radio" name="trabalha" value="Não" id="trabNao" required />
+              <span>Não</span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="trabalha" value="Sim" id="trabSim" />
+              <span>Sim</span>
+              <span class="inline-label">— Local:</span>
+              <input type="text" class="inline-field" id="localTrabalho" name="localTrabalho" placeholder="Onde e em quê" disabled />
+            </label>
+          </div>
+          <p class="error-msg">Responda se está trabalhando ou estagiando e, em caso positivo, o local.</p>
+        </section>
+
+        <!-- 11 -->
+        <section class="field" data-field>
+          <div class="field-head">
+            <span class="num">11.</span>
+            <label class="q" for="bairro">Bairro e cidade onde mora <span class="req" aria-hidden="true">*</span></label>
+          </div>
+          <input type="text" id="bairro" name="bairro" placeholder="Ex.: Barbalho, Salvador" required />
+          <p class="hint">Só o bairro e a cidade — não precisa do endereço.</p>
+          <p class="error-msg">Informe o bairro e a cidade onde mora.</p>
+        </section>
+
+        <!-- 12 -->
+        <section class="field" data-field>
+          <div class="field-head">
+            <span class="num">12.</span>
+            <span class="q" id="q-excel">Seu nível de Excel <span class="req" aria-hidden="true">*</span></span>
+          </div>
+          <div class="options" role="radiogroup" aria-labelledby="q-excel" data-radio-group="excel">
+            <label class="opt"><input type="radio" name="excel" value="Básico" required /> Básico</label>
+            <label class="opt"><input type="radio" name="excel" value="Intermediário" /> Intermediário</label>
+            <label class="opt"><input type="radio" name="excel" value="Avançado" /> Avançado</label>
+          </div>
+          <p class="error-msg">Escolha seu nível de Excel.</p>
+        </section>
+
+        <!-- 13 -->
+        <section class="field" data-field>
+          <div class="field-head">
+            <span class="num">13.</span>
+            <label class="q" for="sistema">Já usou algum sistema contábil? Qual?</label>
+          </div>
+          <input type="text" id="sistema" name="sistema" placeholder="Ex.: Domínio, Alterdata… ou “nunca usei”" />
+        </section>
+
+        <!-- Consentimento -->
+        <div class="consent" id="consentBox">
+          <label for="autorizo">
+            <input type="checkbox" id="autorizo" name="autorizo" required />
+            <span>Autorizo a Tract Contabilidade a entrar em contato comigo sobre esta vaga <span class="req" aria-hidden="true">*</span></span>
+          </label>
+          <p class="error-msg">É preciso marcar esta autorização para enviar.</p>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Enviar</button>
+        <p class="send-error" id="sendError" role="alert">Não foi possível enviar agora. Verifique sua conexão e tente novamente.</p>
+        <p class="form-note">Suas respostas são usadas apenas para este processo seletivo.</p>
+      </form>
+
+      <!-- Sucesso -->
+      <div class="success" id="successBox" role="status" aria-live="polite">
+        <div class="check" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 12.5l5 5L20 6.5" stroke="#3c72b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2>Recebido!</h2>
+        <p id="successMsg">Obrigado pelo seu interesse. Aguarde, entraremos em contato.</p>
+        <button type="button" class="again" id="againBtn">Enviar outra candidatura</button>
+      </div>
+
+      <footer>
+        <span class="f-brand">TR<b>A</b>CT</span><br />
+        Tract Contabilidade
+      </footer>
+
+    </main>
+
+    <script>
+      (function(){
+        var form = document.getElementById('vagasForm');
+        var successBox = document.getElementById('successBox');
+        var successMsg = document.getElementById('successMsg');
+        var againBtn = document.getElementById('againBtn');
+        var submitBtn = document.getElementById('submitBtn');
+        var sendError = document.getElementById('sendError');
+
+        /* ---- Campos condicionais ---- */
+        var sitCursando = document.getElementById('sitCursando');
+        var sitConcluido = document.getElementById('sitConcluido');
+        var semestre = document.getElementById('semestre');
+        var trabSim = document.getElementById('trabSim');
+        var trabNao = document.getElementById('trabNao');
+        var localTrabalho = document.getElementById('localTrabalho');
+
+        function syncSituacao(){
+          var on = sitCursando.checked;
+          semestre.disabled = !on;
+          if(on){ semestre.focus({preventScroll:true}); }
+          else { semestre.value=''; semestre.classList.remove('invalid'); }
+        }
+        function syncTrabalha(){
+          var on = trabSim.checked;
+          localTrabalho.disabled = !on;
+          if(on){ localTrabalho.focus({preventScroll:true}); }
+          else { localTrabalho.value=''; localTrabalho.classList.remove('invalid'); }
+        }
+        document.querySelectorAll('input[name="situacao"]').forEach(function(r){ r.addEventListener('change', syncSituacao); });
+        document.querySelectorAll('input[name="trabalha"]').forEach(function(r){ r.addEventListener('change', syncTrabalha); });
+
+        /* Tocar no campo inline seleciona a opção correspondente */
+        semestre.addEventListener('focus', function(){ if(!sitCursando.checked){ sitCursando.checked = true; syncSituacao(); } });
+        localTrabalho.addEventListener('focus', function(){ if(!trabSim.checked){ trabSim.checked = true; syncTrabalha(); } });
+
+        /* ---- Máscara simples de WhatsApp ---- */
+        var whatsapp = document.getElementById('whatsapp');
+        whatsapp.addEventListener('input', function(){
+          var d = whatsapp.value.replace(/\D/g,'').slice(0,11);
+          var out = '';
+          if(d.length > 0){ out = '(' + d.slice(0,2); }
+          if(d.length >= 2){ out += ') '; }
+          if(d.length > 2){
+            var rest = d.slice(2);
+            out += rest.length > 4 ? rest.slice(0, rest.length - 4) + '-' + rest.slice(-4) : rest;
+          }
+          whatsapp.value = out;
+        });
+
+        /* ---- Validação ---- */
+        function fieldOf(el){ return el.closest('[data-field]'); }
+        function setError(el, bad){
+          var f = fieldOf(el);
+          if(f){ f.classList.toggle('has-error', bad); }
+          if(el.classList && (el.tagName === 'INPUT')){ el.classList.toggle('invalid', bad); }
+          return !bad;
+        }
+        function checkText(id, minLen){
+          var el = document.getElementById(id);
+          var ok = el.value.trim().length >= (minLen || 1);
+          return setError(el, !ok);
+        }
+        function checkRadio(name, groupEl){
+          var checked = form.querySelector('input[name="' + name + '"]:checked');
+          var ok = !!checked;
+          if(groupEl){ groupEl.classList.toggle('invalid', !ok); }
+          var f = groupEl ? fieldOf(groupEl) : null;
+          if(f){ f.classList.toggle('has-error', !ok); }
+          return ok;
+        }
+
+        form.addEventListener('submit', function(ev){
+          ev.preventDefault();
+          var firstBad = null;
+          function track(ok, el){ if(!ok && !firstBad){ firstBad = el; } return ok; }
+
+          track(checkText('nome', 3), document.getElementById('nome'));
+
+          var wppDigits = whatsapp.value.replace(/\D/g,'');
+          var wppOk = wppDigits.length >= 10 && wppDigits.length <= 11;
+          track(setError(whatsapp, !wppOk), whatsapp);
+
+          var email = document.getElementById('email');
+          var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
+          track(setError(email, !emailOk), email);
+
+          track(checkRadio('vaga', form.querySelector('[data-radio-group="vaga"]')), form.querySelector('[data-radio-group="vaga"]'));
+          track(checkText('curso', 2), document.getElementById('curso'));
+          track(checkText('instituicao', 2), document.getElementById('instituicao'));
+
+          var sitOk = checkRadio('situacao', form.querySelector('[data-radio-group="situacao"]'));
+          if(sitOk && sitCursando.checked){
+            var semOk = semestre.value.trim().length >= 1;
+            semestre.classList.toggle('invalid', !semOk);
+            if(!semOk){ sitOk = false; }
+          }
+          track(sitOk, form.querySelector('[data-radio-group="situacao"]'));
+
+          track(checkRadio('disponibilidade', form.querySelector('[data-radio-group="disponibilidade"]')), form.querySelector('[data-radio-group="disponibilidade"]'));
+          track(checkText('inicio', 2), document.getElementById('inicio'));
+
+          var trabOk = checkRadio('trabalha', form.querySelector('[data-radio-group="trabalha"]'));
+          if(trabOk && trabSim.checked){
+            var locOk = localTrabalho.value.trim().length >= 2;
+            localTrabalho.classList.toggle('invalid', !locOk);
+            if(!locOk){ trabOk = false; var f2 = fieldOf(localTrabalho); if(f2){ f2.classList.add('has-error'); } }
+          }
+          track(trabOk, form.querySelector('[data-radio-group="trabalha"]'));
+
+          track(checkText('bairro', 3), document.getElementById('bairro'));
+          track(checkRadio('excel', form.querySelector('[data-radio-group="excel"]')), form.querySelector('[data-radio-group="excel"]'));
+
+          var autorizo = document.getElementById('autorizo');
+          var consentBox = document.getElementById('consentBox');
+          var consentOk = autorizo.checked;
+          consentBox.classList.toggle('has-error', !consentOk);
+          track(consentOk, autorizo);
+
+          if(firstBad){
+            firstBad.scrollIntoView({behavior:'smooth', block:'center'});
+            return;
+          }
+
+          function radioValue(name){
+            var r = form.querySelector('input[name="' + name + '"]:checked');
+            return r ? r.value : '';
+          }
+
+          var situacaoValue = sitCursando.checked
+            ? 'Ainda está cursando — Semestre: ' + semestre.value.trim()
+            : 'Concluído';
+          var trabalhaValue = trabSim.checked
+            ? 'Sim — Local: ' + localTrabalho.value.trim()
+            : 'Não';
+
+          var payload = {
+            '_subject': 'Nova candidatura — Tract Contabilidade',
+            '_template': 'table',
+            '_honey': '',
+            'Nome completo': document.getElementById('nome').value.trim(),
+            'WhatsApp': whatsapp.value.trim(),
+            'E-mail': email.value.trim(),
+            'Vaga de interesse': radioValue('vaga'),
+            'Curso': document.getElementById('curso').value.trim(),
+            'Instituição de ensino': document.getElementById('instituicao').value.trim(),
+            'Situação': situacaoValue,
+            'Disponibilidade': radioValue('disponibilidade'),
+            'Pode começar a partir de': document.getElementById('inicio').value.trim(),
+            'Trabalhando/estagiando atualmente': trabalhaValue,
+            'Bairro e cidade': document.getElementById('bairro').value.trim(),
+            'Nível de Excel': radioValue('excel'),
+            'Sistema contábil': document.getElementById('sistema').value.trim()
+          };
+
+          sendError.classList.remove('show');
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Enviando…';
+
+          fetch('https://formsubmit.co/ajax/tractcontabilidade.ba@gmail.com', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          }).then(function(res){
+            if(!res.ok){ throw new Error('HTTP ' + res.status); }
+            return res.json().catch(function(){ return {}; });
+          }).then(function(){
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Enviar';
+            successMsg.textContent = 'Obrigado pelo seu interesse. Aguarde, entraremos em contato.';
+            form.style.display = 'none';
+            successBox.classList.add('show');
+            successBox.scrollIntoView({behavior:'smooth', block:'center'});
+          }).catch(function(){
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Enviar';
+            sendError.classList.add('show');
+            sendError.scrollIntoView({behavior:'smooth', block:'center'});
+          });
+        });
+
+        /* Limpa o erro ao corrigir */
+        form.addEventListener('input', function(ev){
+          var f = ev.target.closest ? ev.target.closest('[data-field]') : null;
+          if(f){ f.classList.remove('has-error'); }
+          if(ev.target.classList){ ev.target.classList.remove('invalid'); }
+        });
+        form.addEventListener('change', function(ev){
+          var g = ev.target.closest ? ev.target.closest('[data-radio-group]') : null;
+          if(g){ g.classList.remove('invalid'); var f = fieldOf(g); if(f){ f.classList.remove('has-error'); } }
+          if(ev.target.id === 'autorizo'){ document.getElementById('consentBox').classList.remove('has-error'); }
+        });
+
+        againBtn.addEventListener('click', function(){
+          form.reset();
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Enviar';
+          sendError.classList.remove('show');
+          semestre.disabled = true;
+          localTrabalho.disabled = true;
+          form.querySelectorAll('.has-error').forEach(function(el){ el.classList.remove('has-error'); });
+          form.querySelectorAll('.invalid').forEach(function(el){ el.classList.remove('invalid'); });
+          document.getElementById('consentBox').classList.remove('has-error');
+          successBox.classList.remove('show');
+          form.style.display = '';
+          window.scrollTo({top:0, behavior:'smooth'});
+        });
+      })();
+    </script>
+  </body>
+</html>
